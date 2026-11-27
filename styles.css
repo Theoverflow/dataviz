@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  --void: #08090c;
+  --white: #f4f2ed;
+  --soft: #dedad2;
+  --amber: #eac9a2;
+  --view: 100svh;
+  --inset: clamp(1.5rem, 5.6vw, 7rem);
+  --baseline: clamp(2.5rem, 8svh, 7rem);
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--void); color: var(--white); font-family: var(--sans); }
+h1, h2, p { margin: 0; }
+.story, .stage, .scene { position: relative; }
+.stage { background: var(--void); }
+.scene {
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  min-block-size: var(--view);
+  overflow: clip;
+  background: var(--void);
+}
+.art, .art img, .grade, .scan { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.art img { display: block; object-fit: cover; object-position: center; }
+.art { z-index: -3; }
+.grade {
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #08090c 0%, #08090ce0 12%, #08090c5e 38%, transparent 63%),
+    linear-gradient(90deg, #08090c70, transparent 59%);
+}
+
+.wordmark {
+  position: absolute;
+  inset: max(clamp(1.4rem, 5svh, 4rem), env(safe-area-inset-top)) auto auto var(--inset);
+  font-size: clamp(1.6rem, 3vw, 2.85rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: .26em;
+}
+
+.caption {
+  inline-size: min(100%, 104rem);
+  margin-inline: auto;
+  padding: 6.5rem var(--inset) max(var(--baseline), env(safe-area-inset-bottom));
+}
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: .72rem;
+  margin-bottom: clamp(.85rem, 2svh, 1.45rem);
+  font-size: clamp(.65rem, .55rem + .25vw, .83rem);
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.chapter > span { color: var(--amber); font-variant-numeric: tabular-nums; }
+.caption h2 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7.55vw, 9.2rem);
+  font-weight: 400;
+  line-height: .83;
+  letter-spacing: -.058em;
+}
+.caption h2 .line { display: block; }
+
+.birth .art { transform-origin: 51% 47%; }
+.reveal .art { transform-origin: 58% 48%; }
+.architecture .art { transform-origin: 57% 46%; }
+.connection .art { transform-origin: 55% 35%; }
+
+.scan {
+  z-index: -2;
+  inset-block-start: 47%;
+  block-size: 8%;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent 0%, #91cfff17 42%, #c0e5ff5c 50%, #92cfff16 55%, transparent 100%);
+}
+
+.promise .art img { object-position: center 43%; }
+.promise .grade {
+  background:
+    linear-gradient(0deg, #08090c 1%, #08090cf0 16%, #08090c45 50%, transparent 73%),
+    radial-gradient(ellipse at 50% 42%, transparent 25%, #08090c7d 100%);
+}
+.promise .caption { text-align: center; }
+.promise .chapter { justify-content: center; }
+.promise h2 { font-size: clamp(3rem, 6.25vw, 8rem); }
+.signature {
+  margin-top: clamp(1rem, 2.7svh, 2rem);
+  font-size: clamp(.75rem, .65rem + .4vw, 1rem);
+  letter-spacing: .065em;
+  color: var(--soft);
+}
+
+.is-directed { min-block-size: calc(6 * var(--view)); }
+.is-directed .stage { block-size: var(--view); }
+.is-directed .scene { position: absolute; inset: 0; min-block-size: 0; opacity: 0; }
+.is-directed .scene:first-child { opacity: 1; }
+
+@media (width < 64rem) and (orientation: portrait) {
+  .origin .art img, .birth .art img, .promise .art img {
+    object-position: center;
+    mask-image: linear-gradient(transparent, #000 6%, #000 92%, transparent);
+  }
+  .origin .art, .birth .art, .promise .art {
+    inset: 43% -20% auto;
+    inline-size: 140%;
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+    translate: 0 -50%;
+  }
+  .connection .art img { object-position: 56% center; }
+  .architecture .art img { object-position: 57% center; }
+  .grade {
+    background:
+      linear-gradient(0deg, #08090c 3%, #08090cca 20%, #08090c16 46%, transparent 60%),
+      linear-gradient(90deg, #08090c45, transparent 63%);
+  }
+}
+
+@media (width < 48rem) {
+  .caption h2 { font-size: clamp(2rem, min(10.7vw, 12svh), 5.8rem); }
+  .caption { padding-top: 4rem; }
+  .chapter { letter-spacing: .16em; }
+  .wordmark { font-size: 1.4rem; }
+}
+
+@media (max-height: 32rem) and (orientation: landscape) {
+  :root { --baseline: 1.3rem; }
+  .caption h2 { font-size: clamp(1.9rem, 11svh, 4rem); }
+  .chapter, .signature { margin-block: .45rem; }
+  .wordmark { font-size: 1.25rem; }
+}
